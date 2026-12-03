@@ -31,6 +31,7 @@ pnpm start
 ```
 
 De documentatie is vervolgens interactief beschikbaar op `http://localhost:3000`.
+De versies van Docusaurus, React en Mermaid zijn afgestemd op DON, maar worden niet automatisch gesynchroniseerd. Een lokale build garandeert geen compatibiliteit met DON.
 
 ### Validatie & Build
 

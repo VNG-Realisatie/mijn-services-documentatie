@@ -5,4 +5,5 @@ allowBuilds:
   postman-code-generators: false
 
 overrides:
-  mermaid: ^12.2.0
+  "@types/react": 18.3.31
+  mermaid: 12.3.0
