@@ -164,6 +164,7 @@ const sidebars: SidebarsConfig = {
       }] : []),
       {type: 'doc', id: 'mijn-services/informatiemodellen'},
       {type: 'doc', id: 'mijn-services/architectuur-en-standaarden/index'},
+      {type: 'doc', id: 'mijn-services/achtergrond'},
     ],
   }],
 };

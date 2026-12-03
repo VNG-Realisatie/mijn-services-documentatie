@@ -124,18 +124,6 @@ MijnZaken ondersteunt dat de gebruiker:
 
 **Resultaat:** De gebruiker kan de overige informatie en interacties die bij een zaak horen vanuit de zaakcontext terugvinden.
 
-### UC-ZKN-05: Grensoverschrijdende dienstverlening raadplegen
-
-**Doel:** Als grensoverschrijdende gebruiker procedure-informatie en relevante bewijsstukken digitaal kunnen raadplegen, in overeenstemming met de toepasselijke Europese vereisten.
-
-MijnZaken ondersteunt dat de gebruiker:
-
-- de procedurestatus van een relevante zaak digitaal kan raadplegen conform de toepasselijke vereisten van SDG-artikel 12;
-- documenten als machineleesbaar bewijs kan opvragen via de daarvoor bedoelde voorzieningen, waaronder OOTS/CCCEV;
-- zaakgerelateerde informatie in de eigen taal kan raadplegen.
-
-**Resultaat:** De grensoverschrijdende gebruiker kan de relevante procedurestatus en zaakgerelateerde informatie in de eigen taal raadplegen en relevante bewijsstukken digitaal opvragen via de daarvoor bedoelde voorzieningen.
-
 ## Attenderen
 
 Attenderingen rond MijnZaken informeren de gebruiker proactief over relevante veranderingen in het behandelproces:
