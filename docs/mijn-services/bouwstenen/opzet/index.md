@@ -109,16 +109,16 @@ Elke bouwsteen volgt bij voorkeur deze vaste hoofdstukindeling:
   - **Resultaat:** De functionele toestand na afloop (wat weet of heeft de gebruiker nu?).
   - Indien beschikbaar: verwijzing naar concrete klantscenario's die deze capability toepassen.
 
-### 5. Begrippenkader
-
-- Heldere definities van kernbegrippen en functionele toestanden (zoals statussen) in **begrijpelijke taal**.
-- Geen interne zaaksysteemtermen of leveranciersjargon; redeneer vanuit wat de gebruiker ervaart.
-
-### 6. Attenderen
+### 5. Attenderen
 
 - Bij welke gebeurtenissen binnen deze bouwsteen is attendering van de gebruiker relevant (bijvoorbeeld een nieuw verzoek, gewijzigde status of naderende termijn)?
 - Wat moet de attendering functioneel overbrengen en waarnaar moet veilig worden verwezen?
 - Let op: attendering is functioneel beschreven, onafhankelijk van het specifieke bezorgkanaal (SMS, e-mail, notificatie).
+
+### 6. Begrippenkader
+
+- Heldere definities van kernbegrippen en functionele toestanden (zoals statussen) in **begrijpelijke taal**.
+- Geen interne zaaksysteemtermen of leveranciersjargon; redeneer vanuit wat de gebruiker ervaart.
 
 ### 7. Gerelateerd (Optioneel / Redactioneel)
 

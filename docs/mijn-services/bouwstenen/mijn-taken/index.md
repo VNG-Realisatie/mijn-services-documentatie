@@ -79,6 +79,16 @@ MijnTaken ondersteunt dat de gebruiker:
 
 **Resultaat:** De handeling is verricht, de gebruiker heeft een bevestiging en weet wat het vervolg is.
 
+## Attenderen
+
+Attenderingen rond MijnTaken activeren de inwoner op het juiste moment om vertraging of termijnoverschrijding te voorkomen:
+
+- **Nieuwe actie gevraagd:** zodra een handeling nodig is (bijvoorbeeld _"Aanvullende gegevens nodig voor uw aanvraag"_).
+- **Naderende deadline:** herinnering wanneer een reactietermijn bijna afloopt.
+- **Bevestiging van afronding:** attendering dat de ingezonden handeling is goedgekeurd of verwerkt.
+
+De attendering bevat een duidelijke handelingsinstructie en deeplinkt direct naar het specifieke verzoek in het portaal.
+
 ## Begrippenkader
 
 Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
@@ -139,16 +149,6 @@ sequenceDiagram
 | --- | --- |
 | MijnOmgeving | Component dia via webtechnologie veilig toegang boedt tot persoonlijke informatie en gepersonaliseerde digitale dienstverlening. In deze context bevat de component zowel een frontend component als een backend for frontend component. |
 | Taakregistratiecomponent | Dit component ondersteunt het opslaan en naar andere applicaties ontsluiten van taakgegevens (zowel externe taken t.b.v. de klant als interne taken t.b.v. de medewerker). De component slaat deze gestructureerd en voorzien van de benodigde metadata op en stelt applicaties in staat deze te wijzigen, te verwijderen en aan de hand van een aantal zoekcriteria op te vragen. |
-
-## Attenderen
-
-Attenderingen rond MijnTaken activeren de inwoner op het juiste moment om vertraging of termijnoverschrijding te voorkomen:
-
-- **Nieuwe actie gevraagd:** zodra een handeling nodig is (bijvoorbeeld _"Aanvullende gegevens nodig voor uw aanvraag"_).
-- **Naderende deadline:** herinnering wanneer een reactietermijn bijna afloopt.
-- **Bevestiging van afronding:** attendering dat de ingezonden handeling is goedgekeurd of verwerkt.
-
-De attendering bevat een duidelijke handelingsinstructie en deeplinkt direct naar het specifieke verzoek in het portaal.
 
 ## Gerelateerd
 

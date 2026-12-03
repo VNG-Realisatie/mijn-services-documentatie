@@ -136,14 +136,6 @@ MijnZaken ondersteunt dat de gebruiker:
 
 **Resultaat:** De grensoverschrijdende gebruiker kan de relevante procedurestatus en zaakgerelateerde informatie in de eigen taal raadplegen en relevante bewijsstukken digitaal opvragen via de daarvoor bedoelde voorzieningen.
 
-## Begrippenkader
-
-Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
-
-De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
-
-<ModelWeergave weergave="mijn-zaken" />
-
 ## Attenderen
 
 Attenderingen rond MijnZaken informeren de gebruiker proactief over relevante veranderingen in het behandelproces:
@@ -153,6 +145,14 @@ Attenderingen rond MijnZaken informeren de gebruiker proactief over relevante ve
 - **Besluit beschikbaar:** zodra het formele besluit klaarstaat om in te zien.
 
 Een attendering vermeldt waar het over gaat en verwijst veilig direct naar de betreffende zaakcontext in het portaal.
+
+## Begrippenkader
+
+Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
+
+De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
+
+<ModelWeergave weergave="mijn-zaken" />
 
 ## Gerelateerd
 

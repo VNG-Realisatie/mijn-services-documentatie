@@ -125,14 +125,6 @@ MijnBerichten ondersteunt dat de gebruiker:
 
 **Resultaat:** De gebruiker beschikt over een betrouwbaar overzicht van ontvangen overheidscommunicatie.
 
-## Begrippenkader
-
-Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
-
-De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
-
-<ModelWeergave weergave="mijn-berichten" />
-
 ## Attenderen
 
 Attenderingen rond MijnBerichten zorgen ervoor dat gebruikers weten wanneer relevante communicatie beschikbaar is:
@@ -141,6 +133,14 @@ Attenderingen rond MijnBerichten zorgen ervoor dat gebruikers weten wanneer rele
 - **Herinnering aan ongelezen bericht:** wanneer het relevant is dat de gebruiker kennisneemt van beschikbare informatie.
 
 Een attendering bevat voldoende informatie om de gebruiker te laten begrijpen waar het bericht over gaat en verwijst veilig naar de betreffende berichtomgeving.
+
+## Begrippenkader
+
+Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
+
+De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
+
+<ModelWeergave weergave="mijn-berichten" />
 
 ## Gerelateerd
 
