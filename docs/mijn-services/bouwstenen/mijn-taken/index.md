@@ -41,10 +41,6 @@ MijnTaken richt zich zuiver op de actie van de gebruiker. Andere bouwstenen vull
 - Attenderingen en formele notificaties lopen via [MijnBerichten](../mijn-berichten/index.md).
 - Interne werkinstructies en taken voor ambtenaren vallen buiten deze bouwsteen; MijnTaken gaat uitsluitend over handelingen van de burger of ondernemer.
 
-### Combineren in de weergave (composability)
-
-Een openstaande taak staat zelden op zichzelf. In een portaal of app wordt MijnTaken vaak ingebed in de context van andere bouwstenen: bijvoorbeeld een actieknop "Ontbrekend document aanleveren" direct geplaatst in de tijdlijn van een lopende vergunningaanvraag (MijnZaken).
-
 ## Use cases
 
 <span id="uc-tkn-01" />

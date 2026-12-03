@@ -37,10 +37,6 @@ MijnZaken richt zich op de context, status en historie van de behandeling. Ander
 - Formele notificaties en berichten lopen via [MijnBerichten](../mijn-berichten/index.md).
 - Interne behandelprocessen, werkverdeling en dossieropbouw blijven binnen de vak- en zaaksystemen van de behandelende organisatie.
 
-### Combineren in de weergave (composability)
-
-In een digitale mijnomgeving worden deze interacties vaak gecombineerd in één scherm: bijvoorbeeld een zaakdetailpagina die tegelijkertijd de actuele status toont (MijnZaken), openstaande acties presenteert (MijnTaken) en de dialoog met de behandelaar weergeeft (MijnGesprekken).
-
 ## Use cases
 
 <span id="uc-zkn-01" />

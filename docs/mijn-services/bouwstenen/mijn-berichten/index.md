@@ -42,10 +42,6 @@ MijnBerichten vult andere bouwstenen aan:
 - Vragen stellen of reageren op een bericht loopt via MijnGesprekken.
 - Interne communicatie, werkverdeling en het opstellen van berichten binnen de overheid vallen buiten deze bouwsteen.
 
-### Combineren in de weergave (composability)
-
-Een bericht staat vaak niet op zichzelf. In een digitale MijnOmgeving kan MijnBerichten gecombineerd worden met andere bouwstenen. Bijvoorbeeld: een besluitbericht wordt getoond binnen de context van een zaak (MijnZaken), met een eventuele vervolgstap als taak (MijnTaken) en de mogelijkheid om vragen te stellen (MijnGesprekken).
-
 ## Use cases
 
 <span id="uc-brh-01" />

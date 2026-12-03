@@ -35,7 +35,8 @@ Binnen deze keten is de **bouwsteen de inhoudelijke en functionele basis**:
 - De bouwsteen is **kanaalonafhankelijk**: de interactie kan vorm krijgen in een mijnomgeving, bij de balie, in het KCC of via een notificatie.
 - De bouwsteen is **bronsysteemonafhankelijk**: de betekenis van begrippen staat centraal, niet de database- of zaaksysteemstructuur van een leverancier.
 - De bouwstenen zijn **complementair**: elke bouwsteen heeft een strikt afgebakende, eigen verantwoordelijkheid zonder overlap met andere bouwstenen.
-- De bouwstenen zijn **combineerbaar in de UX (composability)**: juist doordat bouwstenen complementair zijn en elkaar niet dupliceren, kunnen kanalen meerdere bouwstenen vrij samenvoegen in één scherm, tijdlijn of interactie (zoals de voortgang van een zaak gecombineerd met openstaande acties).
+- Bouwstenen zijn **combineerbaar**: kanalen kunnen interacties uit meerdere bouwstenen samen aanbieden, bijvoorbeeld de voortgang van een aanvraag en een openstaande actie.
+- Een bouwsteen schrijft geen scherm, menu-item of gebruikerslabel voor. Namen zoals MijnZaken en MijnTaken hoeven niet in de gebruikersinterface te staan. Verschillende weergaven en woorden kunnen worden uitgeprobeerd en met gebruikers getoetst, zolang de interactie begrijpelijk en toegankelijk blijft en de benodigde handelingen mogelijk zijn.
 
 ### Bouwstenen als gestandaardiseerde interactiemomenten (Jobs to Be Done)
 
@@ -91,7 +92,7 @@ Elke bouwsteen volgt bij voorkeur deze vaste hoofdstukindeling:
 
 - **Wat valt er wél onder:** de kern van deze interactiecapability.
 - **Wat valt er expliciet níet onder:** raakvlakken die bij een andere bouwsteen of organisatieproces horen (bv. _"MijnZaken toont de context en status van een zaak, maar een actiegerichte handeling die daaruit voortvloeit wordt afgehandeld via MijnTaken"_).
-- **Combineren in de UX (composability):** hoe kanalen deze bouwsteen in één weergave kunnen combineren met andere bouwstenen (bijvoorbeeld een zaakdetailpagina die tegelijk status, openstaande acties en berichten toont).
+- Beschrijf waar nodig de inhoudelijke samenhang met andere bouwstenen, zonder een specifieke weergave voor te schrijven.
 
 ### 4. Use cases (Capabilities van de bouwsteen)
 
@@ -145,10 +146,10 @@ Een bouwsteen geldt als **conceptueel gereed** wanneer aan de volgende criteria 
 
 - [ ] **Buiten-naar-binnen geformuleerd:** De tekst redeneert vanuit de burger of ondernemer, niet vanuit een gemeentelijke afdeling of wet.
 - [ ] **Begrijpelijke taal:** Kernbegrippen en statussen zijn gedefinieerd in duidelijke taal (geen zaaksysteemtermen).
-- [ ] **Kanaalonafhankelijk:** De tekst schrijft geen specifieke schermen, knoppen of UI-layouts voor.
+- [ ] **Kanaalonafhankelijk:** De tekst schrijft geen specifieke schermen, knoppen, UI-layouts of bouwsteennamen als gebruikerslabels voor.
 - [ ] **Bronsysteemonafhankelijk:** Geen aannames over specifieke leverancierssoftware of interne brondatastructuren.
 - [ ] **Scherp afgebakend:** De interactie heeft een duidelijke eigen scope en overlapt niet met andere bouwstenen.
-- [ ] **Combineerbaar in de UX:** De interacties kunnen in kanalen vrij worden gecombineerd met andere bouwstenen.
+- [ ] **Combineerbaar:** De interacties kunnen in kanalen met andere bouwstenen worden gecombineerd, zonder één weergave voor te schrijven.
 - [ ] **Use cases scherp:** De functionele interacties (bijvoorbeeld `UC-TKN-01`, `UC-TKN-02`) zijn uitgewerkt met doel, ondersteuning en resultaat.
 - [ ] **Attenderingsmomenten benoemd:** Er is beschreven wanneer en waarom een attendering nodig is.
 

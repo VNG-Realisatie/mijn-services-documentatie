@@ -5,6 +5,7 @@
 MijnServices standaardiseert de **toegang tot overheidsorganisaties op het gebied van interactie**, redenerend van **buiten naar binnen**:
 
 - **Wel (tweerichtingsinteractie & handelingsperspectief):** zowel inzicht en regie (*weten* en *volgen*) als daadwerkelijk kunnen *handelen* richting de organisatie (*doen*). Het is dus geen eenzijdige inzage-laag, maar **duplex interactie** — inclusief concrete handelingen zoals een bouwtekening uploaden, ontbrekende gegevens aanleveren, betalen, een afspraak plannen of een vraag stellen, over kanalen (mijnomgeving, app, balie, KCC, notificaties) en organisaties heen.
+- **Bouwstenen en weergave:** bouwstenen schrijven geen scherm, menu-item of gebruikerslabel voor; hun namen hoeven niet in de UX terug te komen. Kanalen kunnen interacties combineren en verschillende begrijpelijke, toegankelijke weergaven en woorden met gebruikers toetsen.
 - **Niet:** interne bedrijfsprocessen, ambtelijke werkverdeling, zaaksysteemlogica of beheerregisters van een organisatie.
 - **Waar de grens ligt:** interne registraties en standaarden (zoals ZGW, RGBZ of OpenVTB) raken MijnServices pas aan de binnenkant, als vertaling in `docs/mijn-services/informatiemodellen.md` en `docs/mijn-services/aansluitprofielen/`. Laat interne systeemstructuren of leveranciersjargon nooit doorlekken naar klantreizen, scenario's, bouwstenen, schermprofielen of de Interactie API.
 
