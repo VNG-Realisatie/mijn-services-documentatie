@@ -46,14 +46,6 @@ MijnBerichten vult andere bouwstenen aan:
 
 Een bericht staat vaak niet op zichzelf. In een digitale MijnOmgeving kan MijnBerichten gecombineerd worden met andere bouwstenen. Bijvoorbeeld: een besluitbericht wordt getoond binnen de context van een zaak (MijnZaken), met een eventuele vervolgstap als taak (MijnTaken) en de mogelijkheid om vragen te stellen (MijnGesprekken).
 
-## Begrippenkader
-
-Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
-
-De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
-
-<ModelWeergave weergave="mijn-berichten" />
-
 ## Use cases
 
 <span id="uc-brh-01" />
@@ -136,6 +128,14 @@ MijnBerichten ondersteunt dat de gebruiker:
 - communicatiehistorie kan gebruiken als naslag bij contact met de overheid.
 
 **Resultaat:** De gebruiker beschikt over een betrouwbaar overzicht van ontvangen overheidscommunicatie.
+
+## Begrippenkader
+
+Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
+
+De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
+
+<ModelWeergave weergave="mijn-berichten" />
 
 ## Attenderen
 

@@ -41,14 +41,6 @@ MijnZaken richt zich op de context, status en historie van de behandeling. Ander
 
 In een digitale mijnomgeving worden deze interacties vaak gecombineerd in één scherm: bijvoorbeeld een zaakdetailpagina die tegelijkertijd de actuele status toont (MijnZaken), openstaande acties presenteert (MijnTaken) en de dialoog met de behandelaar weergeeft (MijnGesprekken).
 
-## Begrippenkader
-
-Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
-
-De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
-
-<ModelWeergave weergave="mijn-zaken" />
-
 ## Use cases
 
 <span id="uc-zkn-01" />
@@ -147,6 +139,14 @@ MijnZaken ondersteunt dat de gebruiker:
 - zaakgerelateerde informatie in de eigen taal kan raadplegen.
 
 **Resultaat:** De grensoverschrijdende gebruiker kan de relevante procedurestatus en zaakgerelateerde informatie in de eigen taal raadplegen en relevante bewijsstukken digitaal opvragen via de daarvoor bedoelde voorzieningen.
+
+## Begrippenkader
+
+Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
+
+De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
+
+<ModelWeergave weergave="mijn-zaken" />
 
 ## Attenderen
 

@@ -45,14 +45,6 @@ MijnTaken richt zich zuiver op de actie van de gebruiker. Andere bouwstenen vull
 
 Een openstaande taak staat zelden op zichzelf. In een portaal of app wordt MijnTaken vaak ingebed in de context van andere bouwstenen: bijvoorbeeld een actieknop "Ontbrekend document aanleveren" direct geplaatst in de tijdlijn van een lopende vergunningaanvraag (MijnZaken).
 
-## Begrippenkader
-
-Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
-
-De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
-
-<ModelWeergave weergave="mijn-taken" />
-
 ## Use cases
 
 <span id="uc-tkn-01" />
@@ -90,6 +82,14 @@ MijnTaken ondersteunt dat de gebruiker:
 - niet opnieuw wordt gevraagd een reeds voltooide handeling uit te voeren.
 
 **Resultaat:** De handeling is verricht, de gebruiker heeft een bevestiging en weet wat het vervolg is.
+
+## Begrippenkader
+
+Onderstaand model toont de onderlinge relaties tussen de verschillende begrippen. Daaronder zijn in de tabel de definities van de begrippen opgenomen.
+
+De begrippen sluiten aan bij het woordgebruik en de informatiemodellen binnen overheidsorganisaties. Ze beschrijven de betekenis aan de organisatiekant; in communicatie met inwoners en ondernemers kan een begrijpelijker benaming passender zijn.
+
+<ModelWeergave weergave="mijn-taken" />
 
 ## Sequentiediagrammen
 

@@ -93,12 +93,7 @@ Elke bouwsteen volgt bij voorkeur deze vaste hoofdstukindeling:
 - **Wat valt er expliciet níet onder:** raakvlakken die bij een andere bouwsteen of organisatieproces horen (bv. _"MijnZaken toont de context en status van een zaak, maar een actiegerichte handeling die daaruit voortvloeit wordt afgehandeld via MijnTaken"_).
 - **Combineren in de UX (composability):** hoe kanalen deze bouwsteen in één weergave kunnen combineren met andere bouwstenen (bijvoorbeeld een zaakdetailpagina die tegelijk status, openstaande acties en berichten toont).
 
-### 4. Begrippenkader
-
-- Heldere definities van kernbegrippen en functionele toestanden (zoals statussen) in **begrijpelijke taal**.
-- Geen interne zaaksysteemtermen of leveranciersjargon; redeneer vanuit wat de gebruiker ervaart.
-
-### 5. Use cases (Capabilities van de bouwsteen)
+### 4. Use cases (Capabilities van de bouwsteen)
 
 :::tip[Onderscheid: Klantscenario vs. Use case van een bouwsteen]
 
@@ -112,6 +107,11 @@ Elke bouwsteen volgt bij voorkeur deze vaste hoofdstukindeling:
   - **Wat de bouwsteen ondersteunt:** Puntenlijst van functionele behoeften en interactiemogelijkheden.
   - **Resultaat:** De functionele toestand na afloop (wat weet of heeft de gebruiker nu?).
   - Indien beschikbaar: verwijzing naar concrete klantscenario's die deze capability toepassen.
+
+### 5. Begrippenkader
+
+- Heldere definities van kernbegrippen en functionele toestanden (zoals statussen) in **begrijpelijke taal**.
+- Geen interne zaaksysteemtermen of leveranciersjargon; redeneer vanuit wat de gebruiker ervaart.
 
 ### 6. Attenderen
 
