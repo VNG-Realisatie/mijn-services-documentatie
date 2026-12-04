@@ -77,7 +77,12 @@ privacygevoelige informatie in ongeschikte kanalen.
 
 ## Onderbouwing
 
-De interactietypen zijn een MijnServices-uitwerking. Ze sluiten aan bij
-[de hele gebruikersopgave oplossen](https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem),
-[samenhang over kanalen](https://www.gov.uk/service-manual/service-standard/point-3-join-up-across-channels)
-en [hergebruik van patronen en componenten](https://www.gov.uk/service-manual/service-standard/point-13-use-common-standards-components-patterns).
+De nadruk op het begrijpen van de gebruikersreis sluit aan bij
+[Gebruiker Centraal: Klantreizen bij de overheid](https://www.gebruikercentraal.nl/hulpmiddelen/klantreizen-bij-de-overheid/).
+De bredere ambitie voor persoonlijke, nabije en betrouwbare publieke
+dienstverlening staat in
+[Overheidsbrede Dienstverlening](https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/overheidsbrede-dienstverlening/).
+Als aanvullende ontwerpbron sluit het GOV.UK-principe
+[solve a whole problem](https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem)
+hierop aan: kijk naar de hele opgave van de gebruiker, niet alleen naar één
+overheidsinteractie.
