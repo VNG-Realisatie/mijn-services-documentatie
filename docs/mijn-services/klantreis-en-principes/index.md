@@ -57,27 +57,6 @@ contact hebben met een andere partij, of na gebruik en verlenging opnieuw
 beginnen. Niet elk route-moment vraagt om een digitale interactie of valt binnen
 de scope van MijnServices.
 
-### De route gebruiken als schrijfkompas
-
-- **Klantroute:** beschrijft de terugkerende momenten en behoeften vanuit de
-  inwoner of ondernemer. Deze route is leidend voor de dekking van onze
-  documentatie.
-- **Klantscenario:** kiest een concrete aanleiding en werkt uit welke route-
-  fasen en momenten iemand in die situatie doorloopt, wat die probeert te
-  bereiken en wat het resultaat is. Een scenario kan bij elk moment beginnen
-  en meerdere bouwstenen raken.
-- **Bouwsteen:** beschrijft een herbruikbare interactiemogelijkheid die één of
-  meer gebruikersbehoeften uit de route ondersteunt. Een bouwsteen is niet
-  hetzelfde als een routefase; maak dus niet automatisch voor ieder moment een
-  aparte bouwsteen.
-
-Gebruik de route om scenario's te kiezen en om te zien welke gebruikersbehoeften
-en bouwsteencapabilities nog ontbreken. Werk de geconstateerde leemten eerst uit
-als klantbehoeften en concrete scenario's; bepaal daarna of bestaande
-bouwstenen die behoeften kunnen ondersteunen of dat hun scope moet worden
-aangescherpt. Zo groeit de documentatie vanuit de hele gebruikersreis, in plaats
-van dat de route achteraf naast losse bouwstenen wordt gelegd.
-
 ## Voorbeeld: attenderen
 
 Een attendering kan op verschillende route-momenten nodig zijn: bijvoorbeeld
