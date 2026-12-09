@@ -25,7 +25,7 @@ _Mockup nog toe te voegen._
 | :------- | :-------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-- |
 | **EH.1** | DigiD-herauthenticatie knop | Klik        | Stuurt klant naar DigiD voor eenvoudige herauthenticatie; na succesvolle verificatie terugkeer naar de taak in het LO-portaal                                                            | —   |
 | **EH.2** | Terugkeer na authenticatie  | Automatisch | Het LO-portaal opent [`SCR-TAAK-UITVOEREN`](./taak-uitvoeren.md) via een deeplink naar de specifieke taak; de klant hoeft geen keuze te maken in een lijst en start direct met uitvoeren | —   |
-| **EH.3** | Annuleren                   | Klik        | Klant annuleert de portaalwissel; terugkeer naar het vorige scherm ([`SCR-RECENT`](../overzicht/recent.md) of [`SCR-TAKEN-IN-CONTEXT`](../context/taken-in-context.mdx))                 | —   |
+| **EH.3** | Annuleren                   | Klik        | Klant annuleert de portaalwissel; terugkeer naar het vorige scherm ([`SCR-RECENT`](../overzicht/recent.mdx) of [`SCR-TAKEN-IN-CONTEXT`](../context/taken-in-context.mdx))                 | —   |
 
 :::note[Geen directe API-aanroepen]
 Dit scherm verloopt via de DigiD-koppeling van het LO-portaal. De MijnTaken API wordt pas aangeroepen nadat de herauthenticatie is geslaagd en het LO-portaal de taak opent.

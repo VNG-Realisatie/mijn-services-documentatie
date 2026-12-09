@@ -109,6 +109,8 @@ MijnZaken ondersteunt dat de gebruiker:
 
 **Resultaat:** De gebruiker beschikt over de relevante formele stukken en begrijpt de betekenis en mogelijke rechtsgevolgen van het besluit.
 
+<span id="uc-zkn-04" />
+
 ### UC-ZKN-04: Gerelateerde informatie bij een zaak raadplegen
 
 **Doel:** De informatie en interacties terugvinden die naast de status, documenten en besluiten bij een zaak horen.

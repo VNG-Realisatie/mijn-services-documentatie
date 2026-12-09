@@ -1,0 +1,88 @@
+---
+draft: true
+sidebar_position: 3
+sidebar_label: Zaken
+---
+
+import SchermProfiel from "../_components/SchermProfiel";
+
+# Schermprofiel: Mijn zaken [SCR-MIJN-ZAKEN]
+
+Overzicht van lopende en gesloten zaken waarbij de klant (burger of ondernemer) betrokkene is. De klant kan zoeken en filteren om de juiste zaak terug te vinden en opent die voor de voortgang en details in [`SCR-ZAAKDETAIL`](../context/zaakdetail.mdx).
+
+<SchermProfiel
+  screenId="SCR-MIJN-ZAKEN"
+  flow="mijnZaken.zakenRaadplegen"
+  viewport="1440 x 1024"
+  afbeelding="/img/mijn-services/schermen/mijn-omgeving/scr-mijn-zaken-web-large.png"
+  alt="Web-large screenshot van het zakenoverzicht in een mijnomgeving."
+  annotaties={[
+    {
+      id: "ZO.1",
+      element: "Aantal zaken",
+      interactie: "Pagina laden",
+      api: "POST /context/zoek (gepland)",
+      resultaat: "Toont het totaal aantal zaken van de klant, bijvoorbeeld '12 zaken'.",
+      x: 41,
+      y: 30,
+    },
+    {
+      id: "ZO.2",
+      element: "Zoekveld",
+      interactie: "Invoeren en Zoeken",
+      api: "POST /context/zoek (gepland)",
+      resultaat: "Beperkt de lijst tot zaken waarvan naam of omschrijving overeenkomt.",
+      x: 49,
+      y: 27,
+    },
+    {
+      id: "ZO.3",
+      element: "Filter",
+      interactie: "Klik",
+      api: "POST /context/zoek (gepland)",
+      resultaat: "Opent de filteropties om de lijst te beperken, bijvoorbeeld tot open of gesloten zaken.",
+      x: 75,
+      y: 27,
+    },
+    {
+      id: "ZO.4",
+      element: "Naam van een zaak",
+      interactie: "Klik",
+      resultaat: <>Opent de zaak in <code>SCR-ZAAKDETAIL</code>.</>,
+      x: 53,
+      y: 40,
+    },
+    {
+      id: "ZO.5",
+      element: "Open of gesloten",
+      interactie: "Pagina laden",
+      resultaat: "Toont per zaak of deze nog loopt of is afgerond.",
+      x: 84,
+      y: 88,
+    },
+  ]}
+/>
+
+## Gebruikt in use cases
+
+- [UC-ZKN-01 Zaken overzien en terugvinden](../../bouwstenen/mijn-zaken/index.md#uc-zkn-01)
+
+## Verschil met de use case
+
+Het schermvoorbeeld toont per zaak de naam, de datum van aanvraag en of de zaak open of gesloten is. UC-ZKN-01 beschrijft meer dan het voorbeeld toont:
+
+| UC-ZKN-01 noemt                                | In het voorbeeld |
+| :--------------------------------------------- | :--------------- |
+| Zaaknummer als unieke referentie               | Niet zichtbaar   |
+| Behandelende organisatie                       | Niet zichtbaar   |
+| Datum van laatste wijziging                    | Niet zichtbaar   |
+| Filteren op open of gesloten                   | Filter aanwezig, opties niet uitgewerkt |
+| Uitleg wanneer er geen zaken beschikbaar zijn  | Niet uitgewerkt  |
+
+## Technische koppeling
+
+Zaken zijn nog geen resource in de Interactie API. Dit scherm krijgt zijn gegevens via `POST /context/zoek` zodra `zaken` als `include`-type is toegevoegd. Tot die tijd staat de operatie als gepland in het [schermprofiel (YAML)](../schermprofiel.yaml).
+
+Bron voor rendering:
+[Storybook - Zakenoverzicht schermvoorbeeld](https://nl-design-system.github.io/mijn-services/iframe.html?id=mijn-omgeving-mijnzaken-overzicht-table-view--default&viewMode=story).
+Er is ook een [kaartweergave](https://nl-design-system.github.io/mijn-services/iframe.html?id=mijn-omgeving-mijnzaken-overzicht-card-view--default&viewMode=story) van hetzelfde overzicht, die nog niet is vastgelegd.

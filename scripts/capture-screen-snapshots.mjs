@@ -114,16 +114,23 @@ async function main() {
     return;
   }
 
+  const manifestPath = path.join(
+    process.cwd(),
+    "static",
+    "img",
+    "mijn-services",
+    "schermen",
+    "capture-manifest.json",
+  );
+  let previousFiles = [];
+  try {
+    previousFiles = JSON.parse(await readFile(manifestPath, "utf8")).files ?? [];
+  } catch {}
+  const files = [...new Set([...previousFiles, ...captured])].sort();
+
   await writeFile(
-    path.join(
-      process.cwd(),
-      "static",
-      "img",
-      "mijn-services",
-      "schermen",
-      "capture-manifest.json",
-    ),
-    `${JSON.stringify({ capturedAt: new Date().toISOString(), files: captured }, null, 2)}\n`,
+    manifestPath,
+    `${JSON.stringify({ capturedAt: new Date().toISOString(), files }, null, 2)}\n`,
     "utf8",
   );
 

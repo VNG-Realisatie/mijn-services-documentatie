@@ -24,4 +24,5 @@ In plaats van losse, versnipperde interacties ervaart de gebruiker hier één in
 
 | ID                     | Schermprofiel                              | Scope                        | Doel                                                                                 |
 | :--------------------- | :----------------------------------------- | :--------------------------- | :----------------------------------------------------------------------------------- |
+| `SCR-ZAAKDETAIL`       | [Zaakdetail](./zaakdetail.mdx)             | Contextueel (Zaak)           | Status, voortgang, gegevens, documenten en contactmomenten van één zaak.             |
 | `SCR-TAKEN-IN-CONTEXT` | [Taken in context](./taken-in-context.mdx) | Contextueel (Zaak / Dossier) | Taken raadplegen en afhandelen binnen de specifieke context van een zaak of product. |

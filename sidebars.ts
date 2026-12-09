@@ -118,6 +118,7 @@ const sidebars: SidebarsConfig = {
             link: {type: 'doc' as const, id: 'mijn-services/schermprofielen/overzicht/index'},
             items: [
               {type: 'doc' as const, id: 'mijn-services/schermprofielen/overzicht/recent'},
+              {type: 'doc' as const, id: 'mijn-services/schermprofielen/overzicht/zakenoverzicht'},
               {type: 'doc' as const, id: 'mijn-services/schermprofielen/overzicht/takenoverzicht'},
             ],
           },
@@ -126,6 +127,7 @@ const sidebars: SidebarsConfig = {
             label: 'Context',
             link: {type: 'doc' as const, id: 'mijn-services/schermprofielen/context/index'},
             items: [
+              {type: 'doc' as const, id: 'mijn-services/schermprofielen/context/zaakdetail'},
               {type: 'doc' as const, id: 'mijn-services/schermprofielen/context/taken-in-context'},
             ],
           },

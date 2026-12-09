@@ -28,8 +28,8 @@ flowchart LR
 
 | Laag                               | Vraag van de inwoner                             | Doel van de schermen                                                                                                                           | Typische schermen                                        |
 | :--------------------------------- | :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------- |
-| **[1. Overzicht](./overzicht/)**   | _"Wat speelt er allemaal bij de overheid?"_      | Oriëntatie, prioritering en scanning over meerdere domeinen of binnen een complete collectie.                                                  | `SCR-RECENT`, `SCR-TAKENOVERZICHT`                       |
-| **[2. Context](./context/)**       | _"Wat hoort er bij elkaar en wat betekent dit?"_ | Samenhang, duiding en inzage: relaties tussen zaakstatus, tijdlijn, documenten, berichten en openstaande taken.                                | `SCR-TAKEN-IN-CONTEXT`, `SCR-ZAAKDETAIL`, documentinzage |
+| **[1. Overzicht](./overzicht/)**   | _"Wat speelt er allemaal bij de overheid?"_      | Oriëntatie, prioritering en scanning over meerdere domeinen of binnen een complete collectie.                                                  | `SCR-RECENT`, `SCR-MIJN-ZAKEN`, `SCR-MIJN-TAKEN`         |
+| **[2. Context](./context/)**       | _"Wat hoort er bij elkaar en wat betekent dit?"_ | Samenhang, duiding en inzage: relaties tussen zaakstatus, tijdlijn, documenten, berichten en openstaande taken.                                | `SCR-ZAAKDETAIL`, `SCR-TAKEN-IN-CONTEXT`, documentinzage |
 | **[3. Uitvoering](./uitvoering/)** | _"Ik ga de handeling nu voltooien."_             | De daadwerkelijke transactie (zoals formulieren of betalingen), vaak gepaard met een portaalwissel naar de bronhouder en authenticatiestappen. | `SCR-TAAKUITVOEREN`, `SCR-DIGID-EH`                      |
 
 ## Structuur van een schermprofiel

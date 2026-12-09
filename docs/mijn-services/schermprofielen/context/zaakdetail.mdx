@@ -1,0 +1,98 @@
+---
+draft: true
+sidebar_position: 2
+sidebar_label: Zaakdetail
+---
+
+import SchermProfiel from "../_components/SchermProfiel";
+
+# Schermprofiel: Zaakdetail [SCR-ZAAKDETAIL]
+
+Eén zaak in samenhang: waar staat het, wat is er gebeurd en wat moet ik nog doen. Het scherm toont status en voortgang, gegevens, documenten en contactmomenten. Openstaande taken bij de zaak staan bovenaan, zodat de klant direct kan doorstromen naar [`SCR-TAKEN-IN-CONTEXT`](./taken-in-context.mdx).
+
+<SchermProfiel
+  screenId="SCR-ZAAKDETAIL"
+  flow="mijnZaken.zaakRaadplegen"
+  viewport="1440 x 1280"
+  afbeelding="/img/mijn-services/schermen/mijn-omgeving/scr-zaakdetail-web-large.png"
+  alt="Web-large screenshot van het zaakdetail in een mijnomgeving."
+  annotaties={[
+    {
+      id: "ZD.1",
+      element: "Taakbanner",
+      interactie: "Klik op de actie",
+      api: "POST /context/zoek",
+      resultaat: <>Opent de taak (<code>SCR-TAKEN-IN-CONTEXT</code>) of start de uitvoering.</>,
+      x: 85,
+      y: 21,
+    },
+    {
+      id: "ZD.2",
+      element: "Status",
+      interactie: "Pagina laden",
+      api: "GET /zaken/{uuid} (gepland)",
+      resultaat: "Toont de doorlopen en huidige statusstappen van de zaak.",
+      x: 49,
+      y: 44,
+    },
+    {
+      id: "ZD.3",
+      element: "Details",
+      interactie: "Pagina laden",
+      api: "GET /zaken/{uuid} (gepland)",
+      resultaat: "Toont onder meer datum aanvraag, startdatum en zaaknummer.",
+      x: 69,
+      y: 55,
+    },
+    {
+      id: "ZD.4",
+      element: "Document",
+      interactie: "Klik op Download",
+      api: "GET /zaken/{uuid} (gepland)",
+      resultaat: "Downloadt een document dat bij de zaak hoort en voor de klant bestemd is.",
+      x: 83,
+      y: 71,
+    },
+    {
+      id: "ZD.5",
+      element: "Contactmomenten",
+      interactie: "Pagina laden of uitklappen",
+      api: "POST /context/zoek (gepland)",
+      resultaat: "Toont de contactmomenten bij de zaak, nieuwste eerst.",
+      x: 69,
+      y: 81,
+    },
+  ]}
+/>
+
+## Gebruikt in use cases
+
+- [UC-ZKN-02 Zaakstatus en voortgang volgen](../../bouwstenen/mijn-zaken/index.md#uc-zkn-02)
+- [UC-ZKN-03 Zaakdocumenten en besluit inzien](../../bouwstenen/mijn-zaken/index.md#uc-zkn-03)
+- [UC-ZKN-04 Gerelateerde informatie bij een zaak raadplegen](../../bouwstenen/mijn-zaken/index.md#uc-zkn-04)
+- [UC-TKN-01 Taken raadplegen](../../bouwstenen/mijn-taken/index.md#uc-tkn-01)
+
+## Relatie met Taken in context
+
+De taakbanner (ZD.1) en [`SCR-TAKEN-IN-CONTEXT`](./taken-in-context.mdx) gebruiken dezelfde Storybook-pagina als renderbron. `SCR-ZAAKDETAIL` beschrijft de zaak als geheel; `SCR-TAKEN-IN-CONTEXT` beschrijft hoe taken binnen die zaak worden getoond en afgehandeld.
+
+## Verschil met de use cases
+
+| Use case | Beschrijft                                                              | In het voorbeeld                  |
+| :------- | :---------------------------------------------------------------------- | :-------------------------------- |
+| ZKN-02   | Substappen per status en uitleg of termijnen indicatief of formeel zijn | Alleen de statusstappen           |
+| ZKN-03   | Besluit, toelichting en rechtsmiddelen zoals bezwaar                    | Alleen documenten                 |
+| ZKN-04   | Gesprekken, producten, plannen en berichten bij de zaak                 | Alleen taken en contactmomenten   |
+
+## Technische koppeling
+
+| Trigger      | Operatie                            | Gebruik in scherm                                                    |
+| :----------- | :---------------------------------- | :------------------------------------------------------------------- |
+| Pagina laden | `POST /context/zoek`                | Haalt de taken bij de zaak op (`include: ["taken"]`, `contextId` is de zaak). |
+| Pagina laden | `GET /zaken/{uuid}` (gepland)       | Status, gegevens en documenten van de zaak.                          |
+| Pagina laden | `POST /context/zoek` (gepland)      | `contactmomenten` als extra `include`-type.                          |
+
+Zaken zijn nog geen resource in de Interactie API; de geplande operaties staan in het [schermprofiel (YAML)](../schermprofiel.yaml).
+
+Bron voor rendering:
+[Storybook - Zaakdetail schermvoorbeeld](https://nl-design-system.github.io/mijn-services/iframe.html?id=mijn-omgeving-mijnzaken-detailpagina--default&viewMode=story).

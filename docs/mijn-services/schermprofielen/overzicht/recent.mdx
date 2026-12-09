@@ -1,0 +1,94 @@
+---
+draft: true
+sidebar_position: 2
+sidebar_label: Recent
+---
+
+import SchermProfiel from "../_components/SchermProfiel";
+
+# [SCR-RECENT] Recent
+
+Startpagina van de mijnomgeving met openstaande taken en recente zaken naast andere activiteiten zoals berichten. Het scherm is het vertrekpunt naar de domeinoverzichten [`SCR-MIJN-TAKEN`](./takenoverzicht.mdx) en [`SCR-MIJN-ZAKEN`](./zakenoverzicht.mdx).
+
+<SchermProfiel
+  screenId="SCR-RECENT"
+  flow="mijnOverzicht.recentRaadplegen"
+  viewport="1440 x 1100"
+  afbeelding="/img/mijn-services/schermen/mijn-omgeving/scr-recent-web-large.png"
+  alt="Web-large screenshot van de startpagina van een mijnomgeving met taken en zaken."
+  annotaties={[
+    {
+      id: "R.1",
+      element: "Takenlijst",
+      interactie: "Pagina laden",
+      resultaat: "Toont de openstaande taken met uiterste datum of resterende tijd.",
+      x: 69,
+      y: 53,
+    },
+    {
+      id: "R.2a",
+      element: "Taak",
+      interactie: "Klik — taak uitvoerbaar in portaal (betaling, upload)",
+      resultaat: <>Opent <code>SCR-TAKEN-IN-CONTEXT</code>; via C.8 <em>Uitvoeren</em> landt de klant op <code>SCR-TAAK-UITVOEREN</code>.</>,
+      x: 69,
+      y: 57,
+    },
+    {
+      id: "R.2b",
+      element: "Taak",
+      interactie: "Klik — taak gekoppeld aan zaak, niet uitvoerbaar in portaal",
+      resultaat: <>Opent <code>SCR-TAKEN-IN-CONTEXT</code> (zaakcontext); uitvoering vereist portaalwissel via <code>SCR-DIGID-EH</code>.</>,
+    },
+    {
+      id: "R.2c",
+      element: "Taak",
+      interactie: "Klik — taak niet aan zaak gekoppeld, niet uitvoerbaar in portaal",
+      resultaat: <>Portaalwissel direct via <code>SCR-DIGID-EH</code>; taak wordt geopend in <code>SCR-TAKEN-IN-CONTEXT</code>.</>,
+    },
+    {
+      id: "R.3",
+      element: "Bekijk alle taken",
+      interactie: "Klik",
+      resultaat: <>Opent <code>SCR-MIJN-TAKEN</code>, voor zover het portaal een takenlijst heeft.</>,
+      x: 44,
+      y: 49,
+    },
+    {
+      id: "R.4",
+      element: "Zaakkaart",
+      interactie: "Klik",
+      resultaat: <>Opent de zaak in <code>SCR-ZAAKDETAIL</code>.</>,
+      x: 54,
+      y: 79,
+    },
+    {
+      id: "R.5",
+      element: "Bekijk alle zaken",
+      interactie: "Klik",
+      resultaat: <>Opent <code>SCR-MIJN-ZAKEN</code>.</>,
+      x: 44,
+      y: 71,
+    },
+  ]}
+/>
+
+Verwijzingen naar vervolgschermen: [`SCR-TAKEN-IN-CONTEXT`](../context/taken-in-context.mdx), [`SCR-ZAAKDETAIL`](../context/zaakdetail.mdx), [`SCR-TAAK-UITVOEREN`](../uitvoering/taak-uitvoeren.md) en [`SCR-DIGID-EH`](../uitvoering/digid-eenvoudige-herauthenticatie.md).
+
+:::note[Geen directe API-aanroepen]
+MijnOverheid beheert het "Recent"-overzicht intern. De integratie met de MijnTaken API verloopt via de **MijnOverheid Takenlijst** (interne dienst) — de portaallaag zelf doet geen directe aanroepen naar de MijnTaken API.
+:::
+
+## Gebruikt in use cases
+
+- [UC-TKN-01 Taken raadplegen](../../bouwstenen/mijn-taken/index.md#uc-tkn-01)
+- [UC-TKN-02 Taak afhandelen](../../bouwstenen/mijn-taken/index.md#uc-tkn-02)
+- [UC-ZKN-01 Zaken overzien en terugvinden](../../bouwstenen/mijn-zaken/index.md#uc-zkn-01)
+
+## Huidige situatie
+
+Dit scherm is op dit moment uitgewerkt voor MijnOverheid. Het "Recent"-blok toont niet alleen taken, maar ook andere open items zoals berichten en zaken. Een aparte takenlijstpagina zoals [`SCR-MIJN-TAKEN`](./takenoverzicht.mdx) bestaat niet in dit portaal.
+
+Het Storybook-voorbeeld is een lokale omgeving en toont wel doorverwijzingen naar de volledige lijsten met taken (R.3) en zaken (R.5). In MijnOverheid ontbreekt R.3.
+
+Bron voor rendering:
+[Storybook - Startpagina schermvoorbeeld](https://nl-design-system.github.io/mijn-services/iframe.html?id=mijn-omgeving-1--default&viewMode=story).

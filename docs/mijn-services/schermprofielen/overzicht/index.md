@@ -21,5 +21,6 @@ Afhankelijk van het kanaal en de context kan een overzicht geaggregeerd zijn ove
 
 | ID               | Schermprofiel                          | Scope                    | Doel                                                                                              |
 | :--------------- | :------------------------------------- | :----------------------- | :------------------------------------------------------------------------------------------------ |
-| `SCR-RECENT`     | [Recent](./recent.md)                  | Geaggregeerd / Dashboard | Toont recente items uit meerdere bouwstenen (openstaande taken, nieuwe berichten, recente zaken). |
+| `SCR-RECENT`     | [Recent](./recent.mdx)                  | Geaggregeerd / Dashboard | Toont recente items uit meerdere bouwstenen (openstaande taken, nieuwe berichten, recente zaken). |
+| `SCR-MIJN-ZAKEN` | [Zakenoverzicht](./zakenoverzicht.mdx) | Domeinspecifiek (Zaken)  | Overzicht van lopende en gesloten zaken, met zoeken en filteren.                                  |
 | `SCR-MIJN-TAKEN` | [Takenoverzicht](./takenoverzicht.mdx) | Domeinspecifiek (Taken)  | Volledige werklijst van alle openstaande (en evt. afgeronde) taken.                               |
