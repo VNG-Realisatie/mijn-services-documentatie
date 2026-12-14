@@ -68,4 +68,13 @@ function copyNonDrafts(srcDir, destDir) {
 copyNonDrafts(SOURCE_DOCS, TARGET_DOCS);
 console.log("✅ Filtered documentation copied to dist/don/docs/mijn-services");
 
+if (process.env.SOURCE_COMMIT) {
+  fs.writeJsonSync(
+    path.join(DIST_DON, "source.json"),
+    { commit: process.env.SOURCE_COMMIT },
+    { spaces: 2 },
+  );
+  console.log("✅ Source commit metadata written to dist/don/source.json");
+}
+
 console.log("🎉 DON delivery bundle ready in dist/don!");

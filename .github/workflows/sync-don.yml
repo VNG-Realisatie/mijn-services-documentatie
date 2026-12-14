@@ -34,6 +34,8 @@ jobs:
 
       - name: Build DON export bundle
         run: pnpm export:don:bundle
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
 
       - name: Deploy to dist-don branch
         uses: peaceiris/actions-gh-pages@v4

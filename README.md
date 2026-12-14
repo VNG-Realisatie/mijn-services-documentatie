@@ -60,7 +60,7 @@ Een belangrijk publicatiekanaal voor MijnServices is de kennisbank van [develope
   pnpm export:don
   ```
   Dit commando draait eerst de productiebuild en linkchecker, en exporteert daarna via `scripts/export-don.mjs` (`pnpm export:don:bundle`) de niet-draft documentatie (`docs/mijn-services/`) en bijbehorende afbeeldingen (`static/img/mijn-services/`) naar `dist/don/`.
-- **Geautomatiseerde levering**: Bij elke push naar `main` bouwt en controleert GitHub Actions (`.github/workflows/sync-don.yml`) eerst alle links en publiceert bij slagen de kant-en-klare export naar de distributiebranch `dist-don`.
+- **Geautomatiseerde levering**: Bij elke push naar `main` bouwt en controleert GitHub Actions (`.github/workflows/sync-don.yml`) eerst alle links en publiceert bij slagen de kant-en-klare export naar de distributiebranch `dist-don`. De geautomatiseerde export bevat ook `source.json` met de SHA van de broncommit op `main`.
 
 ## Tooling
 
