@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Test model and DON export
+        run: node --test docs/mijn-services/_model/model.test.cjs scripts/model-don.test.cjs scripts/check-don.test.mjs
+
       - name: Build production site (check internal links)
         run: pnpm build
 

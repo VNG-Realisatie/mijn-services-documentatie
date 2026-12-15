@@ -40,8 +40,9 @@ function compile(file, dependencies = {}, sources = {}) {
   return exports;
 }
 
-const validation = compile("validation.ts");
-const { voegSamen } = compile("merge.ts");
+const validation = require("./validation.cjs");
+const { voegSamen } = require("./merge.cjs");
+const weergave = require("./weergave.cjs");
 
 test("modelstructuur is onafhankelijk van splitsing en bronvolgorde", () => {
   const definities = { begrippen: { definities: { taak: { naam: "Taak" } } } };
@@ -91,14 +92,14 @@ function readModel() {
 function loadApi() {
   return compile(
     "model.ts",
-    { "./merge": { voegSamen }, "./validation": validation },
+    { "./merge.cjs": { voegSamen }, "./validation.cjs": validation, "./weergave.cjs": weergave },
     readSources(),
   );
 }
 
 test("dezelfde echte gegevens werken als een bestand of als opgesplitste bijdragen", () => {
   const model = readModel();
-  const dependencies = { "./merge": { voegSamen }, "./validation": validation };
+  const dependencies = { "./merge.cjs": { voegSamen }, "./validation.cjs": validation, "./weergave.cjs": weergave };
   const volledig = compile("model.ts", dependencies, { "./alles.yaml": model });
   const gesplitst = compile("model.ts", dependencies, {
     "./definities.yaml": {

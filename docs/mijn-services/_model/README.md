@@ -84,6 +84,23 @@ De bestaande inhoudelijke modelsleutels, zoals `taak-afhandelen`, blijven behoud
 `anker` verwijst naar het vaste code-anker op de bouwsteenpagina. Schermcodes
 veranderen niet met deze afspraak.
 
+## Nieuw modelonderdeel toevoegen
+
+1. Kies een stabiele ID en leg het gegeven vast bij één duidelijke bron in
+   `begrippen.yaml`, `bouwstenen.yaml`, `scenarios.yaml` of een nieuw YAML-bestand
+   met dezelfde logische bovenliggende sleutel.
+2. Voeg alleen eigenschappen toe die door de leeslaag of een weergave worden
+   gebruikt. Definieer de vorm en referenties in `types.ts`, voeg modelvalidatie
+   toe en breid zo nodig `ModelWeergave`, `Scenario` of de DON-conversie uit.
+3. Voeg tests toe voor geldige data, dubbele of ongeldige waarden, verwijzingen,
+   lokale componentuitvoer en DON-uitvoer.
+4. Controleer publicatiegegevens en links. Voeg pas een `pagina`-URL toe als de
+   pagina publiek is, en werk bijhorende sidebarcondities mee.
+5. Voer `node --test docs/mijn-services/_model/model.test.cjs`,
+   `node --test scripts/model-don.test.cjs scripts/check-don.test.mjs`,
+   `pnpm build --dev` en `pnpm export:don:bundle` uit wanneer de wijziging
+   de publicatie raakt.
+
 ## Wat blijft buiten het model?
 
 Markdown blijft de bron voor verhalen, context, uitleg, voorbeelden en de
@@ -149,10 +166,16 @@ voor een use case tonen; de bouwsteenpagina's gebruiken dit nog niet.
 ## Techniek en controles
 
 `model.ts` ontdekt alle lokale `.yaml`-bronnen via de bestaande Webpack/Rspack-
-contextimport en roept daarbij `loader.cjs` rechtstreeks aan. `merge.ts` voegt
-de bijdragen samen voordat `validation.ts` de relaties controleert. De parser
+contextimport en roept daarbij `loader.cjs` rechtstreeks aan. `merge.cjs` voegt
+de bijdragen samen voordat `validation.cjs` de relaties controleert. De parser
 draait tijdens het bouwen, niet in de browser. Andere YAML-bestanden buiten
 deze map en de generieke configuratie blijven ongemoeid.
+
+Voor DON zet de export `ModelWeergave` om naar een Mermaid-codeblok en een
+Markdown-tabel. De export gebruikt dezelfde modelvalidatie en diagramgeneratie
+als de lokale preview, maar levert de modelmap en broncodebestanden niet mee.
+De lokale preview blijft componenten gebruiken. Scenariocomponenten worden nog
+niet omgezet; publicatie van zo'n pagina laat de export daarom falen.
 
 Dubbele YAML-sleutels worden afgekeurd. De gezamenlijke leeslaag controleert
 interne verwijzingen, dubbele selecties, kernbegrippen, relatie-eindpunten en
@@ -163,6 +186,7 @@ Voer de gerichte tests vanuit de repository-root uit:
 
 ```sh
 node --test docs/mijn-services/_model/model.test.cjs
+node --test scripts/model-don.test.cjs scripts/check-don.test.mjs
 ```
 
 Dit is nog geen volledig YAML-schema. Onbekende velden en alle mogelijke

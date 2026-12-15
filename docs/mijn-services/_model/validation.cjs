@@ -1,19 +1,22 @@
-import type {Model} from './types';
+// @ts-check
 
-export function zoek<Type>(items: Record<string, Type>, id: string, soort: string): Type {
+/** @template Type @param {Record<string, Type>} items @param {string} id @param {string} soort @returns {Type} */
+function zoek(items, id, soort) {
   if (!Object.hasOwn(items, id)) {
     throw new Error(`MijnServices-model: onbekende ${soort} '${id}'.`);
   }
   return items[id];
 }
 
-function uniekeSelectie(ids: string[], omschrijving: string) {
+/** @param {string[]} ids @param {string} omschrijving */
+function uniekeSelectie(ids, omschrijving) {
   if (new Set(ids).size !== ids.length) {
     throw new Error(`MijnServices-model: dubbele ID in ${omschrijving}.`);
   }
 }
 
-export function validateModel(model: Model) {
+/** @param {import('./types').Model} model */
+function validateModel(model) {
   for (const [id, bouwsteen] of Object.entries(model.bouwstenen)) {
     zoek(model.begrippen.definities, bouwsteen.kernbegrip, `kernbegrip van '${id}'`);
   }
@@ -29,11 +32,12 @@ export function validateModel(model: Model) {
     if (!weergave.diagram.includes(bouwsteen.kernbegrip)) {
       throw new Error(`MijnServices-model: kernbegrip ontbreekt in '${id}'.`);
     }
-    for (const [naam, selectie] of [['diagram', weergave.diagram], ['tabel', weergave.tabel]] as const) {
+    for (const [naam, selectie] of /** @type {const} */ ([['diagram', weergave.diagram], ['tabel', weergave.tabel]])) {
       uniekeSelectie(selectie, `${naam} van '${id}'`);
       for (const begrip of selectie) {
         zoek(model.begrippen.definities, begrip, 'begrip');
       }
+
     }
     uniekeSelectie(weergave.relaties, `relaties van '${id}'`);
     for (const relatieId of weergave.relaties) {
@@ -42,13 +46,14 @@ export function validateModel(model: Model) {
         throw new Error(`MijnServices-model: '${relatieId}' verwijst buiten diagram '${id}'.`);
       }
     }
+
   }
   for (const [id, scenario] of Object.entries(model.klantscenarios.scenarios)) {
     zoek(model.klantscenarios.behoeften, scenario.behoefte, 'behoefte');
     if (!scenario.stappen.length) {
       throw new Error(`MijnServices-model: scenario '${id}' heeft geen stappen.`);
     }
-    const ankers = new Set<string>();
+    const ankers = new Set();
     for (const stap of scenario.stappen) {
       for (const anker of [stap.id, ...stap.verwachtingen.map((verwachting) => verwachting.id)]) {
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(anker) || ankers.has(anker)) {
@@ -67,3 +72,5 @@ export function validateModel(model: Model) {
     }
   }
 }
+
+module.exports = {zoek, validateModel};

@@ -28,7 +28,7 @@ De Docusaurus-schil in deze repo (`docusaurus.config.ts`, `sidebars.ts`, `src/`)
 - `static/img/mijn-services/schermen/` — gegenereerd via `pnpm capture:screens` op basis van `docs/mijn-services/schermprofielen/schermprofiel.yaml`.
 - De branch `dist-don` — automatisch opgebouwd door GitHub Actions.
 
-Lees eerst `docs/mijn-services/_model/README.md` voordat je begrippen, bouwstenen, use-case-ankers of klantscenario's aanpast.
+Lees `docs/mijn-services/_model/README.md` bij wijzigingen aan of uitbreiding van het documentatiemodel; volg daar ook het stappenplan voor validatie en DON-uitvoer.
 
 ## Richtlijnen voor DON-compatibiliteit
 
@@ -54,8 +54,11 @@ pnpm export:don
 # Previewbuild inclusief draft-pagina's controleren
 pnpm build --dev
 
-# YAML-documentatiemodel, use-case-ankers en draft-afbakening testen
-node --test docs/mijn-services/_model/model.test.cjs
+# Model en DON-export testen
+node --test docs/mijn-services/_model/model.test.cjs scripts/model-don.test.cjs scripts/check-don.test.mjs
+
+# DON-bundel afzonderlijk genereren en controleren
+pnpm export:don:bundle
 ```
 
 Bij wijzigingen aan API-specificaties of aansluitprofielen:

@@ -1,6 +1,7 @@
 import type {Model} from './types';
-import {voegSamen} from './merge';
-import {validateModel, zoek} from './validation';
+import {voegSamen} from './merge.cjs';
+import {validateModel, zoek} from './validation.cjs';
+import {maakDiagram as genereerDiagram} from './weergave.cjs';
 
 declare const require: {
   context(directory: string, recursive: boolean, pattern: RegExp): {
@@ -52,38 +53,7 @@ export function getGebruik(usecaseId: string) {
 }
 
 export function maakDiagram(id: string, url: (pad: string) => string) {
-  const weergave = getWeergave(id);
-  const nodeId = (begrip: string) => {
-    if (!/^[a-z][a-z0-9-]*$/.test(begrip)) {
-      throw new Error(`MijnServices-model: ongeldige begrip-ID '${begrip}'.`);
-    }
-    return begrip.replaceAll('-', '_');
-  };
-  const regels = [
-    '---',
-    'config:',
-    '  layout: elk',
-    '  class:',
-    '    hideEmptyMembersBox: true',
-    '---',
-    'classDiagram',
-    'direction TB',
-  ];
-
-  for (const begrip of weergave.diagram) {
-    regels.push(`class ${nodeId(begrip)}[${JSON.stringify(model.begrippen.definities[begrip].naam)}]`);
-  }
-  for (const begrip of weergave.diagram) {
-    const bouwsteen = getBouwsteen(begrip);
-    if (bouwsteen?.pagina) {
-      regels.push(`link ${nodeId(begrip)} ${JSON.stringify(url(bouwsteen.pagina))} ${JSON.stringify(`Ga naar ${bouwsteen.naam}`)}`);
-    }
-  }
-  for (const relatieId of weergave.relaties) {
-    const {van, naar, label} = model.begrippen.relaties[relatieId];
-    regels.push(`${nodeId(van)} --> ${nodeId(naar)} : ${label}`);
-  }
-  return regels.join('\n');
+  return genereerDiagram(model, id, url);
 }
 
 export default model;

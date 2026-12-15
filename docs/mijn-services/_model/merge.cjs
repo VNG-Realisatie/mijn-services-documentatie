@@ -1,11 +1,17 @@
-function isObject(waarde: unknown): waarde is Record<string, unknown> {
+// @ts-check
+
+/** @param {unknown} waarde @returns {waarde is Record<string, unknown>} */
+function isObject(waarde) {
   return waarde !== null && typeof waarde === 'object' && !Array.isArray(waarde);
 }
 
-export function voegSamen(...bronnen: unknown[]): Record<string, unknown> {
-  const resultaat: Record<string, unknown> = Object.create(null);
+/** @param {...unknown} bronnen @returns {Record<string, unknown>} */
+function voegSamen(...bronnen) {
+  /** @type {Record<string, unknown>} */
+  const resultaat = Object.create(null);
 
-  function voegToe(doel: Record<string, unknown>, bron: unknown, pad: string) {
+  /** @param {Record<string, unknown>} doel @param {unknown} bron @param {string} pad */
+  function voegToe(doel, bron, pad) {
     if (!isObject(bron)) {
       throw new Error(`MijnServices-model: '${pad || 'bron'}' moet een object zijn.`);
     }
@@ -18,12 +24,14 @@ export function voegSamen(...bronnen: unknown[]): Record<string, unknown> {
           throw new Error(`MijnServices-model: dubbele definitie van '${locatie}'.`);
         }
       } else if (isObject(waarde)) {
-        const onderdeel: Record<string, unknown> = Object.create(null);
+        /** @type {Record<string, unknown>} */
+        const onderdeel = Object.create(null);
         voegToe(onderdeel, waarde, locatie);
         doel[sleutel] = onderdeel;
       } else {
         doel[sleutel] = Array.isArray(waarde) ? structuredClone(waarde) : waarde;
       }
+
     }
   }
 
@@ -32,3 +40,5 @@ export function voegSamen(...bronnen: unknown[]): Record<string, unknown> {
   }
   return resultaat;
 }
+
+module.exports = {voegSamen};

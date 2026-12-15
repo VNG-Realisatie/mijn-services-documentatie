@@ -51,16 +51,21 @@ pnpm check:links
 
 ## Publicatie naar developer.overheid.nl (DON)
 
-Een belangrijk publicatiekanaal voor MijnServices is de kennisbank van [developer.overheid.nl](https://developer.overheid.nl). Om de documentatie daar naadloos te integreren, beschikt de repository over een geautomatiseerde exportflow:
+De [developer.overheid.nl](https://developer.overheid.nl)-bundel wordt uit de niet-draft-documentatie onder `docs/mijn-services/` en de bijbehorende afbeeldingen opgebouwd.
 
-- **Draft-ondersteuning**: Pagina's met `draft: true` in de YAML frontmatter worden lokaal wel getoond, maar bij de export automatisch uitgesloten.
-- **Linkcontrole**: Bij de productiebuild (`pnpm build`) controleert Docusaurus op kapotte interne links, anchors en afbeeldingen (`throw`). Vervolgens controleert `pnpm check:links` (`linkinator`) zowel interne als externe URL's en fragmenten in `build/`.
-- **Export genereren**:
-  ```bash
-  pnpm export:don
-  ```
-  Dit commando draait eerst de productiebuild en linkchecker, en exporteert daarna via `scripts/export-don.mjs` (`pnpm export:don:bundle`) de niet-draft documentatie (`docs/mijn-services/`) en bijbehorende afbeeldingen (`static/img/mijn-services/`) naar `dist/don/`.
-- **Geautomatiseerde levering**: Bij elke push naar `main` bouwt en controleert GitHub Actions (`.github/workflows/sync-don.yml`) eerst alle links en publiceert bij slagen de kant-en-klare export naar de distributiebranch `dist-don`. De geautomatiseerde export bevat ook `source.json` met de SHA van de broncommit op `main`.
+```bash
+pnpm export:don
+```
+
+Dit draait eerst de productiebuild en linkcontrole en exporteert daarna naar `dist/don/`. `draft: true`, `publish: false` en `status: draft` worden uitgesloten. Na de export controleert `scripts/check-don.mjs` dat de bundel geen JavaScript, TypeScript, symbolische links of ongeoorloofde MDX constructies bevat. Een bestaande bundel kan apart worden gecontroleerd met `pnpm check:don [bundelpad]`.
+
+Dit is geen beveiligingsgrens of vervanging voor validatie door DON. Bij elke push naar `main` voert GitHub Actions dezelfde controles uit en publiceert bij succes naar `dist-don`; `source.json` bevat de SHA van de broncommit.
+
+### Plugins en gegenereerde content
+
+Genereer waar mogelijk Markdown of Mermaid vóór de export; lever geen eigen generatorcode mee. Runtimefunctionaliteit moet door DON worden ondersteund. Stem nieuwe plugins en hun exacte uitvoer eerst af met DON en voeg pas daarna gerichte bundelcontroles en tests toe.
+
+De OpenAPI-plugin wordt nog niet ondersteund op DON. De gegenereerde API-referentie blijft daarom draft.
 
 ## Tooling
 

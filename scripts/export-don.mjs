@@ -1,6 +1,10 @@
 import fs from "fs-extra";
 import path from "path";
 import matter from "gray-matter";
+import modelDon from "./model-don.cjs";
+import { controleerBundel } from "./check-don.mjs";
+
+const { laadModel, isDraft, genereerModelInhoud } = modelDon;
 
 const ROOT_DIR = process.cwd();
 const DIST_DON = path.join(ROOT_DIR, "dist", "don");
@@ -10,6 +14,7 @@ const TARGET_DOCS = path.join(DIST_DON, "docs", "mijn-services");
 
 const SOURCE_IMG = path.join(ROOT_DIR, "static", "img", "mijn-services");
 const TARGET_IMG = path.join(DIST_DON, "static", "img", "mijn-services");
+const model = laadModel(SOURCE_DOCS);
 
 console.log("🚀 Start preparing DON delivery bundle...");
 
@@ -32,6 +37,7 @@ function copyNonDrafts(srcDir, destDir) {
     const destPath = path.join(destDir, entry.name);
 
     if (entry.isDirectory()) {
+      if (srcPath === path.join(SOURCE_DOCS, "_model")) continue;
       copyNonDrafts(srcPath, destPath);
       // Clean up empty directories if all files inside were drafts
       if (fs.readdirSync(destPath).length === 0) {
@@ -41,11 +47,7 @@ function copyNonDrafts(srcDir, destDir) {
       const content = fs.readFileSync(srcPath, "utf-8");
       try {
         const parsed = matter(content);
-        if (
-          parsed.data.draft === true ||
-          parsed.data.publish === false ||
-          parsed.data.status === "draft"
-        ) {
+        if (isDraft(parsed.data)) {
           console.log(
             `⏩ Skipping draft: ${path.relative(SOURCE_DOCS, srcPath)}`,
           );
@@ -57,7 +59,9 @@ function copyNonDrafts(srcDir, destDir) {
           err.message,
         );
       }
-      fs.copyFileSync(srcPath, destPath);
+      fs.writeFileSync(destPath, genereerModelInhoud(content, srcPath, SOURCE_DOCS, model));
+    } else if (/\.(?:[cm]?js|[cm]?ts|jsx|tsx)$/i.test(entry.name)) {
+      console.log(`⏩ Skipping source code: ${path.relative(SOURCE_DOCS, srcPath)}`);
     } else {
       // JSON, YAML, SVG, etc. inside docs
       fs.copyFileSync(srcPath, destPath);
@@ -77,4 +81,6 @@ if (process.env.SOURCE_COMMIT) {
   console.log("✅ Source commit metadata written to dist/don/source.json");
 }
 
+controleerBundel(DIST_DON);
+console.log("✅ DON delivery bundle validated");
 console.log("🎉 DON delivery bundle ready in dist/don!");
