@@ -61,6 +61,12 @@ Dit draait eerst de productiebuild en linkcontrole en exporteert daarna naar `di
 
 Dit is geen beveiligingsgrens of vervanging voor validatie door DON. Bij elke push naar `main` voert GitHub Actions dezelfde controles uit en publiceert bij succes naar `dist-don`; `source.json` bevat de SHA van de broncommit.
 
+De GitHub Pages-preview gebruikt `pnpm build --dev` en toont ook drafts. De
+productiebuild en DON-export sluiten dezelfde draftmarkeringen uit. Het
+bouwstenenoverzicht en de bijbehorende navigatie worden automatisch opgebouwd
+uit `docs/mijn-services/bouwstenen/`; gebruik `sidebar_position` voor de volgorde.
+Andere secties kunnen nog handmatige sidebarcondities hebben.
+
 ### Plugins en gegenereerde content
 
 Genereer waar mogelijk Markdown of Mermaid vóór de export; lever geen eigen generatorcode mee. Runtimefunctionaliteit moet door DON worden ondersteund. Stem nieuwe plugins en hun exacte uitvoer eerst af met DON en voeg pas daarna gerichte bundelcontroles en tests toe.

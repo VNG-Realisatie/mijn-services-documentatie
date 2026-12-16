@@ -95,7 +95,8 @@ veranderen niet met deze afspraak.
 3. Voeg tests toe voor geldige data, dubbele of ongeldige waarden, verwijzingen,
    lokale componentuitvoer en DON-uitvoer.
 4. Controleer publicatiegegevens en links. Voeg pas een `pagina`-URL toe als de
-   pagina publiek is, en werk bijhorende sidebarcondities mee.
+   pagina publiek is. De bouwstenen-sidebar wordt automatisch opgebouwd; werk
+   voor andere secties zo nodig de sidebarcondities bij.
 5. Voer `node --test docs/mijn-services/_model/model.test.cjs`,
    `node --test scripts/model-don.test.cjs scripts/check-don.test.mjs`,
    `pnpm build --dev` en `pnpm export:don:bundle` uit wanneer de wijziging

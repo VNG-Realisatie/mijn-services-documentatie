@@ -3,6 +3,13 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type * as Plugin from '@docusaurus/types/src/plugin';
 import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
+import type {PluginOptions as DocsPluginOptions} from '@docusaurus/plugin-content-docs';
+import path from 'node:path';
+
+const {aanvullendeDrafts, sidebarItemsGenerator}: {
+  aanvullendeDrafts: (docsDir: string, isProduction: boolean) => string[];
+  sidebarItemsGenerator: DocsPluginOptions['sidebarItemsGenerator'];
+} = require('./scripts/publication.cjs');
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -60,6 +67,15 @@ const config: Config = {
         docs: {
           routeBasePath: 'initiatieven',
           sidebarPath: './sidebars.ts',
+          sidebarItemsGenerator,
+          exclude: [
+            // Preserve Docusaurus defaults when adding publication exclusions.
+            '**/_*.{js,jsx,ts,tsx,md,mdx}',
+            '**/_*/**',
+            '**/*.test.{js,jsx,ts,tsx}',
+            '**/__tests__/**',
+            ...aanvullendeDrafts(path.resolve(__dirname, 'docs'), isProduction),
+          ],
           docItemComponent: '@theme/ApiItem',
           editUrl:
             'https://github.com/vng-realisatie/mijn-services-documentatie/tree/main/',
